@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Línea del tiempo de la IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>Línea del tiempo de la Inteligencia Artificial</h1>
+    <p>Antecedentes históricos y surgimiento de la IA</p>
+</header>
+{% include 'menu.html' %}
+<main>
+    <section class="introduccion">
+        <h2>Antecedentes históricos de la inteligencia artificial</h2>
+        <p>Desde la lógica de Aristóteles hasta la conferencia de Dartmouth de 1956, diversos avances en matemáticas, lógica y computación sentaron las bases de la inteligencia artificial. La siguiente línea del tiempo presenta los principales antecedentes de su surgimiento formal.</p>
+    </section>
+    <section class="tarjeta timeline-card">
+        <h2>Línea del tiempo: antecedentes históricos y surgimiento de la IA</h2>
+        <a class="clasificacion-imagen" href="{{ url_for('static', filename='img/linea-tiempo/historia-ia.png') }}" target="_blank" rel="noopener">
+            <img src="{{ url_for('static', filename='img/linea-tiempo/historia-ia.png') }}" alt="Línea del tiempo desde Aristóteles hasta la conferencia de Dartmouth de 1956">
+            <span>Ver línea del tiempo en tamaño completo ↗</span>
+        </a>
+    </section>
+</main>
+<footer><p>© 2026 Alexis Ian Neocelo Sanabria. Todos los derechos reservados.</p></footer>
+</body>
+</html>

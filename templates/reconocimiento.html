@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reconocimiento de Rostro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+
+<body>
+
+    <header>
+    <h1>Reconocimiento de Rostro</h1>
+    <p>Aplicación de Inteligencia Artificial con Machine Learning for Kids y Scratch</p>
+</header>
+
+{% include 'menu.html' %}
+
+<main>
+
+    <section class="introduccion">
+
+        <h2>Introducción</h2>
+
+        <p>
+            El reconocimiento facial es una aplicación de la Inteligencia Artificial
+            que permite analizar imágenes para identificar o diferenciar rostros.
+            Para su funcionamiento pueden utilizarse técnicas de Machine Learning,
+            mediante las cuales un modelo aprende a partir de ejemplos previamente
+            proporcionados.
+        </p>
+
+        <p>
+            En esta actividad se desarrolló un sistema de reconocimiento facial
+            utilizando Machine Learning for Kids para entrenar un modelo con imágenes
+            de dos personas. Posteriormente, el modelo fue utilizado desde Scratch
+            para capturar imágenes mediante una cámara, realizar la clasificación
+            del rostro y mostrar el resultado obtenido.
+        </p>
+
+        <p>
+            Esta práctica permite relacionar los conceptos estudiados en el Glosario
+            de Inteligencia Artificial con una aplicación funcional, principalmente
+            Machine Learning, aprendizaje supervisado, clasificación, inferencia y
+            visión por computadora.
+        </p>
+
+    </section>
+
+    <section class="problematica">
+
+    <h2>Problemática</h2>
+
+    <p>
+        En la Universidad Tecnológica de Puebla, los alumnos de 7C buscan
+        identificar y facilitar la identificación de sus compañeros mediante
+        el reconocimiento facial. Por ello, se propone un sistema capaz de
+        reconocer el rostro de dos estudiantes, utilizando Machine Learning
+        for Kids para entrenar el modelo y Scratch para identificar a cada
+        persona.
+    </p>
+
+</section>
+
+
+<section class="objetivo">
+
+    <h2>Objetivo</h2>
+
+    <p>
+        Desarrollar un sistema inteligente de reconocimiento facial capaz de
+        identificar el rostro de dos estudiantes mediante un modelo entrenado
+        con imágenes en Machine Learning for Kids e implementado en Scratch,
+        permitiendo capturar el rostro mediante una cámara, clasificarlo y
+        mostrar el resultado de la identificación.
+    </p>
+
+</section>
+
+<section class="conceptos-aplicados">
+
+    <h2>Conceptos de Inteligencia Artificial aplicados</h2>
+
+    <p>
+        Durante el desarrollo del sistema de reconocimiento facial se aplicaron
+        diferentes conceptos estudiados en el Glosario de Inteligencia Artificial.
+        Estos conceptos permiten explicar cómo el sistema recibe una imagen,
+        la procesa mediante un modelo entrenado y genera un resultado.
+    </p>
+
+    <h3>Inteligencia Artificial</h3>
+    <p>
+        El proyecto utiliza Inteligencia Artificial para realizar una tarea
+        específica: analizar imágenes de rostros y determinar a qué persona
+        corresponde cada una.
+    </p>
+
+    <h3>Machine Learning</h3>
+    <p>
+        Se utilizó Machine Learning for Kids para crear y entrenar un modelo
+        utilizando ejemplos de imágenes de los rostros de las personas que
+        posteriormente serían reconocidas.
+    </p>
+
+    <h3>Aprendizaje supervisado</h3>
+    <p>
+        El entrenamiento se realizó utilizando imágenes previamente clasificadas
+        mediante etiquetas. De esta manera, el modelo contó con ejemplos de cada
+        persona para aprender a diferenciarlas.
+    </p>
+
+    <h3>Visión por computadora</h3>
+    <p>
+        El sistema trabaja con información visual obtenida mediante la cámara.
+        Las imágenes capturadas son utilizadas como entrada para realizar el
+        reconocimiento del rostro.
+    </p>
+
+    <h3>Clasificación</h3>
+    <p>
+        Después de analizar una imagen, el modelo determina a cuál de las
+        categorías aprendidas pertenece el rostro y devuelve la etiqueta
+        correspondiente.
+    </p>
+
+    <h3>Inferencia</h3>
+    <p>
+        Una vez entrenado el modelo, se le proporciona una nueva imagen capturada
+        con la cámara. El modelo utiliza lo aprendido durante el entrenamiento
+        para generar una predicción sobre la identidad del rostro.
+    </p>
+
+    <h3>Sistema inteligente</h3>
+    <p>
+        El proyecto puede considerarse un sistema inteligente porque recibe
+        información del entorno mediante una cámara, procesa esa información
+        utilizando un modelo de Machine Learning, toma una decisión de acuerdo
+        con la clasificación y el nivel de confianza, y finalmente muestra
+        un resultado al usuario.
+    </p>
+
+</section>
+
+<section class="procedimiento">
+
+    <h2>Procedimiento</h2>
+
+    <p>
+        Para desarrollar el sistema inteligente de reconocimiento facial se
+        utilizaron las herramientas Machine Learning for Kids y Scratch. El
+        procedimiento comenzó con la creación y entrenamiento del modelo de
+        reconocimiento de imágenes y posteriormente se implementó la lógica
+        necesaria para realizar las pruebas de reconocimiento.
+    </p>
+
+    <h3>1. Creación del proyecto en Machine Learning for Kids</h3>
+
+    <p>
+        Se ingresó a la plataforma Machine Learning for Kids y se creó un
+        proyecto de reconocimiento de imágenes. Este proyecto permitió
+        almacenar las imágenes utilizadas como datos de entrenamiento y
+        posteriormente generar el modelo encargado de realizar la
+        clasificación de los rostros.
+    </p>
+
+    <div class="captura">
+        <img src="{{ url_for('static', filename='img/reconocimiento/img1.png') }}"
+             alt="Creación del proyecto en Machine Learning for Kids">
+
+        <p>
+            <strong>Figura 1.</strong> Proyecto utilizado para desarrollar
+            el modelo de reconocimiento facial en Machine Learning for Kids.
+        </p>
+    </div>
+
+    <h3>2. Creación de etiquetas y carga de imágenes</h3>
+
+<p>
+    Dentro del proyecto se crearon dos etiquetas para clasificar las imágenes
+    de entrenamiento: <strong>Rostro_Ian</strong> y
+    <strong>Rostro_Vanne</strong>. Cada etiqueta representa a una de las
+    personas que el sistema debe identificar.
+</p>
+
+<p>
+    Posteriormente, se agregaron <strong>5 imágenes por cada persona</strong>,
+    procurando utilizar fotografías donde el rostro pudiera distinguirse
+    correctamente. Estas imágenes fueron utilizadas como datos de entrenamiento
+    para que el modelo aprendiera las características correspondientes a cada
+    etiqueta.
+</p>
+
+<div class="captura">
+    <img src="{{ url_for('static', filename='img/reconocimiento/img2.png') }}"
+         alt="Etiquetas e imágenes utilizadas para entrenar el modelo">
+
+    <p>
+        <strong>Figura 2.</strong> Etiquetas Rostro_Ian y Rostro_Vanne con
+        las imágenes utilizadas para el entrenamiento.
+    </p>
+</div>
+
+<h3>3. Entrenamiento del modelo</h3>
+
+<p>
+    Después de agregar las imágenes correspondientes a las etiquetas
+    <strong>Rostro_Ian</strong> y <strong>Rostro_Vanne</strong>, se inició
+    el proceso de entrenamiento en Machine Learning for Kids.
+</p>
+
+<p>
+    Durante este proceso, el sistema analizó las imágenes proporcionadas
+    para aprender las características visuales asociadas a cada una de las
+    etiquetas. Una vez finalizado el entrenamiento, el modelo quedó preparado
+    para recibir nuevas imágenes y clasificarlas de acuerdo con lo aprendido.
+</p>
+
+<div class="captura">
+    <img src="{{ url_for('static', filename='img/reconocimiento/img3.png') }}"
+         alt="Entrenamiento del modelo en Machine Learning for Kids">
+
+    <p>
+        <strong>Figura 3.</strong> Proceso de entrenamiento del modelo
+        de reconocimiento de imágenes en Machine Learning for Kids.
+    </p>
+</div>
+
+<h3>4. Prueba del modelo entrenado</h3>
+
+<p>
+    Una vez finalizado el entrenamiento, se realizaron pruebas para comprobar
+    que el modelo pudiera clasificar correctamente nuevas imágenes. Para ello,
+    se utilizaron imágenes de los rostros de las personas registradas y se
+    observó la predicción generada por el modelo.
+</p>
+
+<p>
+    El modelo comparó cada nueva imagen con lo aprendido durante el
+    entrenamiento y proporcionó como resultado una de las etiquetas:
+    <strong>Rostro_Ian</strong> o <strong>Rostro_Vanne</strong>, junto con
+    el nivel de confianza correspondiente a la clasificación.
+</p>
+
+<div class="captura">
+    <img src="{{ url_for('static', filename='img/reconocimiento/img4.png') }}"
+         alt="Prueba del modelo de reconocimiento facial">
+
+    <p>
+        <strong>Figura 4.</strong> Prueba realizada al modelo después
+        del proceso de entrenamiento.
+    </p>
+</div>
+
+<h3>5. Implementación del modelo en Scratch</h3>
+
+<p>
+    Después de comprobar el funcionamiento del modelo entrenado, se utilizó
+    Scratch desde Machine Learning for Kids para desarrollar la lógica del
+    sistema de reconocimiento facial.
+</p>
+
+<p>
+    En Scratch se utilizaron los bloques proporcionados por el modelo de
+    Machine Learning junto con los bloques de cámara. De esta manera, la
+    aplicación puede obtener una imagen mediante la webcam, enviarla al
+    modelo entrenado y recibir como resultado la clasificación del rostro.
+</p>
+
+<p>
+    También se utilizaron las variables
+    <strong>Confianza</strong> y
+    <strong>Reconozco a la persona</strong> para almacenar y mostrar
+    los resultados obtenidos durante el reconocimiento.
+</p>
+
+<div class="captura">
+    <img src="{{ url_for('static', filename='img/reconocimiento/img5.png') }}"
+         alt="Programación del reconocimiento facial en Scratch">
+
+    <p>
+        <strong>Figura 5.</strong> Implementación de la lógica del sistema
+        de reconocimiento facial mediante bloques en Scratch.
+    </p>
+</div>
+
+<h3>6. Lógica de reconocimiento y nivel de confianza</h3>
+
+<p>
+    La programación desarrollada en Scratch inicia al presionar la bandera
+    verde. En ese momento se activa la cámara y comienza un ciclo continuo
+    encargado de analizar las imágenes obtenidas mediante la webcam.
+</p>
+
+<p>
+    Para cada imagen capturada, el modelo entrenado realiza una predicción y
+    devuelve un <strong>nivel de confianza</strong>. Este valor representa
+    qué tan seguro se encuentra el modelo respecto a la clasificación
+    realizada.
+</p>
+
+<p>
+    Para controlar el resultado se estableció un valor de referencia del
+    <strong>70 % de confianza</strong>. Si el nivel obtenido supera este
+    valor, Scratch muestra la etiqueta predicha por el modelo, como
+    <strong>Rostro_Ian</strong> o <strong>Rostro_Vanne</strong>.
+</p>
+
+<p>
+    En caso de que el nivel de confianza no supere el valor establecido,
+    la aplicación muestra el mensaje
+    <strong>"Rostro no reconocido"</strong>. De esta manera, se incorpora
+    una condición que permite decidir si el resultado del modelo es
+    suficientemente confiable para mostrar una identificación.
+</p>
+
+<div class="captura">
+    <img src="{{ url_for('static', filename='img/reconocimiento/img6.png') }}"
+         alt="Funcionamiento del reconocimiento facial en Scratch">
+
+    <p>
+        <strong>Figura 6.</strong> Ejecución del sistema y visualización
+        del nivel de confianza durante el reconocimiento facial.
+    </p>
+</div>
+
+<h3>7. Pruebas finales del sistema</h3>
+
+<p>
+    Finalmente, se realizaron diferentes pruebas para comprobar el
+    funcionamiento del sistema de reconocimiento facial. Se utilizaron
+    los rostros de las dos personas incluidas durante el entrenamiento
+    y también el rostro de una persona que no formaba parte de los
+    datos utilizados para entrenar el modelo.
+</p>
+
+<p>
+    En las primeras pruebas, el sistema logró clasificar los rostros
+    correspondientes a <strong>Rostro_Ian</strong> y
+    <strong>Rostro_Vanne</strong>. Scratch mostró la etiqueta obtenida
+    por el modelo junto con su nivel de confianza.
+</p>
+
+<p>
+    También se realizó una prueba con una persona diferente a las utilizadas
+    durante el entrenamiento. Mediante la condición establecida en Scratch,
+    cuando el resultado no alcanzó el nivel de confianza requerido, la
+    aplicación mostró el mensaje <strong>"Rostro no reconocido"</strong>.
+</p>
+
+
+<h4>Prueba 1: Rostro_Ian</h4>
+
+<div class="captura">
+    <img src="{{ url_for('static', filename='img/reconocimiento/img7.png') }}"
+         alt="Reconocimiento del rostro Ian">
+
+    <p>
+        <strong>Figura 7.</strong> Prueba del sistema identificando
+        el rostro correspondiente a Rostro_Ian.
+    </p>
+</div>
+
+
+<h4>Prueba 2: Rostro_Vanne</h4>
+
+<div class="captura">
+    <img src="{{ url_for('static', filename='img/reconocimiento/img8.png') }}"
+         alt="Reconocimiento del rostro Vanne">
+
+    <p>
+        <strong>Figura 8.</strong> Prueba del sistema identificando
+        el rostro correspondiente a Rostro_Vanne.
+    </p>
+</div>
+
+
+<h4>Prueba 3: Rostro no reconocido</h4>
+
+<div class="captura">
+    <img src="{{ url_for('static', filename='img/reconocimiento/img9.png') }}"
+         alt="Prueba de rostro no reconocido">
+
+    <p>
+        <strong>Figura 9.</strong> Prueba realizada con una persona
+        diferente a las utilizadas durante el entrenamiento.
+    </p>
+</div>
+
+</section>
+
+<section class="resultados">
+
+    <h2>Resultados</h2>
+
+    <p>
+        Las pruebas realizadas permitieron comprobar el funcionamiento del
+        sistema de reconocimiento facial desarrollado con Machine Learning
+        for Kids y Scratch. El modelo fue capaz de analizar las imágenes
+        capturadas mediante la cámara y generar una clasificación de acuerdo
+        con los datos utilizados durante su entrenamiento.
+    </p>
+
+    <p>
+        Al presentar los rostros utilizados para entrenar el modelo, el sistema
+        logró identificarlos mediante las etiquetas
+        <strong>Rostro_Ian</strong> y <strong>Rostro_Vanne</strong>.
+        Además, Scratch permitió visualizar el nivel de confianza generado
+        durante cada reconocimiento.
+    </p>
+
+    <p>
+        También se realizó una prueba con una persona diferente a las utilizadas
+        durante el entrenamiento. La condición programada en Scratch permitió
+        mostrar el mensaje <strong>"Rostro no reconocido"</strong> cuando
+        el nivel de confianza no superó el valor establecido.
+    </p>
+
+    <p>
+        Con estas pruebas se comprobó de manera práctica la aplicación de
+        conceptos de Inteligencia Artificial como Machine Learning,
+        aprendizaje supervisado, clasificación e inferencia.
+    </p>
+
+</section>
+
+
+<section class="conclusion">
+
+    <h2>Conclusión</h2>
+
+    <p>
+        El desarrollo de esta actividad permitió comprender de manera práctica
+        el funcionamiento básico de un sistema de reconocimiento facial basado
+        en Machine Learning. Mediante Machine Learning for Kids fue posible
+        crear un conjunto de datos utilizando imágenes etiquetadas, entrenar
+        un modelo y posteriormente utilizarlo para realizar nuevas
+        clasificaciones.
+    </p>
+
+    <p>
+        La integración del modelo con Scratch permitió implementar de manera
+        visual la lógica necesaria para capturar imágenes mediante la cámara,
+        consultar el nivel de confianza y mostrar el resultado de la
+        clasificación. Esto facilitó la comprensión del proceso que existe
+        entre el entrenamiento de un modelo y su utilización dentro de una
+        aplicación.
+    </p>
+
+    <p>
+        Finalmente, la práctica permitió relacionar los conceptos estudiados
+        en el Glosario de Inteligencia Artificial con una aplicación funcional,
+        demostrando cómo los datos de entrenamiento pueden ser utilizados para
+        que un modelo aprenda a diferenciar determinadas categorías y genere
+        predicciones ante nuevas entradas.
+    </p>
+
+</section>
+
+<section class="referencias">
+
+    <h2>Referencias</h2>
+
+    <p>
+        Machine Learning for Kids. (s. f.).
+        <em>Machine Learning for Kids.</em>
+        https://machinelearningforkids.co.uk/
+    </p>
+
+    <p>
+        Scratch Foundation. (s. f.).
+        <em>Scratch.</em>
+        https://scratch.mit.edu/
+    </p>
+
+    <p>
+        IBM. (s. f.).
+        <em>¿Qué es el machine learning?</em>
+        IBM.
+        https://www.ibm.com/es-es/think/topics/machine-learning
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    <p>
+        © 2026 Alexis Ian Neocelo Sanabria. Todos los derechos reservados.
+    </p>
+</footer>
+
+</body>
+
+</html>

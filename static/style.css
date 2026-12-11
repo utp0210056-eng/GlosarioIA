@@ -1,0 +1,476 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #202124;
+}
+
+/* ENCABEZADO */
+
+header {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+header h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+/* CONTENIDO */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    min-height: 450px;
+}
+
+main h2 {
+    color: #172554;
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+main p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background-color: #111827;
+    color: white;
+    text-align: center;
+    padding: 25px 20px;
+}
+
+footer p {
+    margin: 5px;
+    font-size: 14px;
+}
+
+/* INTRODUCCIÓN */
+
+.introduccion {
+    margin-bottom: 50px;
+}
+
+
+/* GLOSARIO */
+
+.glosario h2 {
+    margin-bottom: 25px;
+}
+
+
+/* CONTENEDOR DE CONCEPTOS */
+
+.contenedor-conceptos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+
+/* TARJETAS */
+
+.tarjeta {
+    background-color: white;
+    border-radius: 10px;
+    padding: 25px;
+    border: 1px solid #dcdfe4;
+}
+
+.tarjeta h3 {
+    font-size: 20px;
+    margin-top: 12px;
+    margin-bottom: 20px;
+    color: #172554;
+}
+
+
+/* CATEGORÍA */
+
+.categoria {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+
+/* BOTÓN */
+
+.tarjeta button {
+    background-color: #172554;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+
+.tarjeta button:hover {
+    background-color: #253b7a;
+}
+
+/* DEFINICIONES */
+
+.definiciones {
+    display: none;
+    margin-top: 25px;
+    border-top: 1px solid #dcdfe4;
+    padding-top: 20px;
+}
+
+.fuente {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.fuente h4 {
+    color: #172554;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.fuente p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #374151;
+}
+
+/* BUSCADOR */
+
+.buscador {
+    margin-bottom: 30px;
+}
+
+.buscador input {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    background-color: white;
+}
+
+.buscador input:focus {
+    border-color: #172554;
+}
+
+/* MENSAJE SIN RESULTADOS */
+
+#sin-resultados {
+    display: none;
+    background-color: white;
+    border: 1px solid #dcdfe4;
+    border-radius: 8px;
+    padding: 25px;
+    text-align: center;
+    color: #64748b;
+    font-size: 16px;
+}
+
+/* FUENTES CONSULTADAS */
+
+.fuentes-consultadas {
+    margin-top: 60px;
+    padding-top: 35px;
+    border-top: 1px solid #dcdfe4;
+}
+
+.fuentes-consultadas h2 {
+    color: #172554;
+    margin-bottom: 15px;
+}
+
+.fuentes-consultadas > p {
+    margin-bottom: 25px;
+    color: #4b5563;
+}
+
+
+/* CONTENEDOR DE FUENTES */
+
+.lista-fuentes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+
+/* TARJETA DE CADA FUENTE */
+
+.fuente-consulta {
+    background-color: white;
+    border: 1px solid #dcdfe4;
+    border-radius: 10px;
+    padding: 25px;
+}
+
+.fuente-consulta h3 {
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.fuente-consulta p {
+    color: #4b5563;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+
+/* ENLACES */
+
+.fuente-consulta a {
+    display: inline-block;
+    background-color: #172554;
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.fuente-consulta a:hover {
+    background-color: #253b7a;
+}
+
+/* EFECTOS */
+
+.tarjeta {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.fuente-consulta {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fuente-consulta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    header {
+        padding: 35px 15px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    header p {
+        font-size: 15px;
+    }
+
+    main {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .contenedor-conceptos {
+        grid-template-columns: 1fr;
+    }
+
+    .lista-fuentes {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta {
+        padding: 20px;
+    }
+
+    .fuente-consulta {
+        padding: 20px;
+    }
+
+    footer {
+        padding: 20px 15px;
+    }
+
+}
+
+/* MENÚ DE NAVEGACIÓN */
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 15px;
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #1e3a5f;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    background-color: #1e3a5f;
+    color: white;
+}
+
+/* =========================
+   ESTILOS DEL ENSAYO
+========================= */
+
+.ensayo {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.ensayo h2 {
+    color: #1e3a5f;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #1e3a5f;
+}
+
+.ensayo h3 {
+    color: #2c5275;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+.ensayo p {
+    text-align: justify;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.ensayo a {
+    display: inline-block;
+    text-decoration: none;
+    color: #1e3a5f;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.ensayo a:hover {
+    text-decoration: underline;
+}
+
+
+/* Adaptación para celulares */
+
+@media (max-width: 768px) {
+
+    .ensayo {
+        margin: 20px 15px;
+        padding: 20px;
+    }
+
+    .ensayo h2 {
+        font-size: 1.5rem;
+    }
+
+    .ensayo h3 {
+        font-size: 1.15rem;
+    }
+
+    .ensayo p {
+        line-height: 1.7;
+    }
+
+}
+
+/* =========================================
+   CAPTURAS - RECONOCIMIENTO FACIAL
+   ========================================= */
+
+.captura {
+    width: 100%;
+    margin: 30px auto;
+    text-align: center;
+}
+
+.captura img {
+    width: 700px;
+    max-width: 90%;
+    height: 400px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
+.captura p {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 14px;
+}
+/* CLASIFICACIÓN DE IA */
+.menu { flex-wrap: wrap; }
+.menu a[aria-current="page"] { background-color: #1e3a5f; color: white; }
+.clasificacion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.clasificacion-tarjeta { display: flex; flex-direction: column; gap: 12px; }
+.clasificacion-tarjeta h3 { color: #172554; margin: 0; }
+.clasificacion-tarjeta h4 { color: #2c5275; }
+.clasificacion-tarjeta p { font-size: 15px; }
+.clasificacion-sigla { align-self: flex-start; background: #e8eef8; color: #172554; border-radius: 6px; padding: 6px 12px; font-weight: bold; }
+.clasificacion-imagen { display: block; margin-top: auto; text-decoration: none; color: #1e3a5f; font-weight: bold; text-align: center; }
+.clasificacion-imagen img { display: block; width: 100%; height: auto; border-radius: 8px; margin: 12px 0; }
+.clasificacion-imagen span { display: block; padding: 12px 6px; border: 1px solid #dcdfe4; border-radius: 8px; font-size: 14px; }
+.clasificacion-imagen:hover span { background: #1e3a5f; color: white; }
+@media (max-width: 850px) { .clasificacion-grid { grid-template-columns: 1fr; } .clasificacion-tarjeta { max-width: 650px; width: 100%; margin: auto; } }
+
+/* LÍNEA DEL TIEMPO */
+.timeline-card { max-width: 1100px; margin: 24px auto; }
+.timeline-card h2 { color: #172554; margin-bottom: 16px; }
+.timeline-card img { height: auto; object-fit: contain; }
+
+.algoritmos .tarjeta{margin-bottom:24px;overflow-x:auto}.algoritmos h3{color:#172554;margin:20px 0 8px}.algoritmos table{border-collapse:collapse;width:100%}.algoritmos td,.algoritmos th{padding:12px;border-bottom:1px solid #dcdfe4;text-align:left}.algoritmos th{background:#e8edf7;color:#172554}.algoritmos form,.algoritmos-submenu{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.algoritmos-submenu{justify-content:center;padding:16px;background:#e8edf7}.algoritmos-submenu a{color:#172554;font-weight:bold}.algoritmos select,.algoritmos button{font:inherit;padding:10px 15px;border:1px solid #aab5c7;border-radius:6px}.algoritmos button{background:#172554;color:white;cursor:pointer}.algoritmos svg{width:100%;max-width:540px;display:block;margin:20px auto}.algoritmos .resultado{background:#e8edf7;padding:20px;border-radius:8px;line-height:1.8}.algoritmos img{width:100%;max-width:850px;display:block;margin:auto}
+
+/* Inicio y reporte de IA */
+.menu { gap: 8px; }
+.menu a { padding: 10px 12px; }
+.bienvenida { margin-bottom: 32px; padding: 32px; }
+.inicio-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)); gap: 20px; }
+.acceso { display: flex; flex-direction: column; gap: 12px; text-decoration: none; color: #202124; transition: border-color .2s, box-shadow .2s; }
+.acceso:hover,.acceso:focus-visible { border-color:#1e3a5f; box-shadow:0 4px 14px #17255418; }
+.acceso h3 { color:#172554; margin:0; }
+.acceso-num { color:#1e3a5f; background:#e8eef8; border-radius:8px; padding:8px 12px; align-self:flex-start; font-weight:bold; }
+.acceso-link { color:#1e3a5f; font-weight:bold; margin-top:auto; display:block; padding-top:10px; }
+.reporte-ia ul { padding-left:24px; line-height:1.8; margin:12px 0 20px; }
+.reporte-ia .tipo-ia { border:1px solid #dcdfe4; border-left:4px solid #1e3a5f; border-radius:8px; padding:20px; margin:18px 0; }
+.reporte-ia .tipo-ia h3 { margin-top:0; }

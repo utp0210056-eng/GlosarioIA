@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritmos de búsqueda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body><header><h1>Algoritmos de búsqueda</h1><p>Exploración de estados y resolución de problemas</p></header>{% include 'menu.html' %}<nav class="algoritmos-submenu"><a href="#concepto">Concepto</a><a href="#elementos">Elementos</a><a href="#ejemplo">Ejemplo BFS</a><a href="#clasificacion">Clasificación</a><a href="#infografia">Infografía</a></nav><main class="algoritmos">
+<section class="tarjeta" id="concepto"><h2>¿Qué es un algoritmo de búsqueda?</h2><p>Es un conjunto de instrucciones sistemáticas que explora posibles estados para encontrar una solución desde un estado inicial hasta un objetivo. En inteligencia artificial permite resolver problemas de navegación, planificación y optimización.</p></section>
+<section class="tarjeta" id="elementos"><h2>Elementos de búsqueda</h2><table><tr><th>Elemento</th><th>Descripción</th></tr>{% for a,b in [('Estado inicial','Punto de partida'),('Estado objetivo','Resultado deseado'),('Espacio de estados','Conjunto de estados alcanzables'),('Acciones','Transiciones permitidas'),('Modelo de transición','Resultado de aplicar una acción'),('Nodo','Representación de un estado'),('Frontera','Nodos pendientes de explorar'),('Explorados','Nodos procesados'),('Prueba de objetivo','Comprueba si se alcanzó la meta'),('Costo','Valor acumulado del camino'),('Estrategia','Orden de exploración'),('Solución','Secuencia de acciones hasta la meta'),('Heurística','Estimación del costo restante, cuando aplica')] %}<tr><td>{{a}}</td><td>{{b}}</td></tr>{% endfor %}</table></section>
+<section class="tarjeta" id="ejemplo"><h2>Ejemplo interactivo: búsqueda en amplitud</h2><p>BFS utiliza una cola FIFO y explora por niveles. Cada conexión dirigida tiene costo 1.</p><form method="post" action="{{ url_for('algoritmos_busqueda') }}#ejemplo"><label>Origen <select name="origen">{% for n in grafo %}<option {% if n==origen %}selected{% endif %}>{{n}}</option>{% endfor %}</select></label><label>Destino <select name="destino">{% for n in grafo %}<option {% if n==destino %}selected{% endif %}>{{n}}</option>{% endfor %}</select></label><button>Buscar ruta</button></form>
+{% set pos={'A':(250,40),'B':(130,130),'C':(370,130),'D':(65,230),'E':(195,230),'F':(370,230)} %}<svg viewBox="0 0 500 270"><defs><marker id="flecha" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6Z" fill="#64748b"/></marker></defs>{% for a in grafo %}{% for b in grafo[a] %}<line x1="{{pos[a][0]}}" y1="{{pos[a][1]+23}}" x2="{{pos[b][0]}}" y2="{{pos[b][1]-25}}" stroke="#64748b" stroke-width="2" marker-end="url(#flecha)"/>{% endfor %}{% endfor %}{% for n in grafo %}<circle cx="{{pos[n][0]}}" cy="{{pos[n][1]}}" r="23" fill="{{'#087f65' if n in ruta else '#52677e'}}"/><text x="{{pos[n][0]}}" y="{{pos[n][1]+5}}" text-anchor="middle" fill="white">{{n}}</text>{% endfor %}</svg><div class="resultado"><strong>Estado inicial:</strong> {{origen}} · <strong>Objetivo:</strong> {{destino}}<br><strong>Explorados:</strong> {{explorados|join(' → ')}}<br>{% if ruta %}<strong>Solución:</strong> {{ruta|join(' → ')}}<br><strong>Costo:</strong> {{ruta|length-1}}{% else %}No existe una ruta dirigida entre los nodos.{% endif %}</div></section>
+<section class="tarjeta" id="clasificacion"><h2>Clasificación</h2><h3>No informada</h3><p>Explora sin estimaciones heurísticas: BFS, DFS, costo uniforme, profundidad limitada, profundidad iterativa y bidireccional.</p><h3>Informada</h3><p>Utiliza estimaciones para orientar la búsqueda: voraz, A* e IDA*. A* evalúa f(n)=g(n)+h(n).</p><h3>Local</h3><p>Mejora soluciones mediante cambios en su entorno: escalada de colinas, recocido simulado, búsqueda tabú y haz local.</p><h3>Evolutiva</h3><p>Optimiza poblaciones mediante mecanismos inspirados en la evolución: algoritmos genéticos, programación genética, estrategias evolutivas y evolución diferencial.</p><p>Estas categorías didácticas pueden solaparse.</p></section><section class="tarjeta" id="infografia"><h2>Infografía</h2><img src="{{url_for('static',filename='img/algoritmos/infografia.png')}}" alt="Clasificación de algoritmos de búsqueda"></section><section class="tarjeta"><h2>Referencias</h2><p>Russell, S. J., &amp; Norvig, P. (2021). <i>Artificial Intelligence: A Modern Approach</i> (4th ed.). Pearson.</p><p>Poole, D. L., &amp; Mackworth, A. K. (2023). <i>Artificial Intelligence: Foundations of Computational Agents</i> (3rd ed.). Cambridge University Press.</p></section></main><footer>
+
+        <p>
+            © 2026 Alexis Ian Neocelo Sanabria.
+            Todos los derechos reservados.
+        </p>
+
+        <p>
+            Glosario de Inteligencia Artificial |
+            Fuentes: Libro, IBM y Salesforce
+        </p>
+
+    </footer></body></html>

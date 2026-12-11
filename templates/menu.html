@@ -1,0 +1,10 @@
+<nav class="menu" aria-label="Navegación principal">
+    <a href="{{ url_for('inicio') }}" {% if request.endpoint == 'inicio' %}aria-current="page"{% endif %}>Inicio</a>
+    <a href="{{ url_for('ia') }}" {% if request.endpoint == 'ia' %}aria-current="page"{% endif %}>IA</a>
+    <a href="{{ url_for('clasificacion') }}" {% if request.endpoint == 'clasificacion' %}aria-current="page"{% endif %}>Clasificación de IA</a>
+    <a href="{{ url_for('linea_tiempo') }}" {% if request.endpoint == 'linea_tiempo' %}aria-current="page"{% endif %}>Línea del tiempo</a>
+    <a href="{{ url_for('glosario') }}" {% if request.endpoint == 'glosario' %}aria-current="page"{% endif %}>Glosario</a>
+    <a href="{{ url_for('ensayo') }}" {% if request.endpoint == 'ensayo' %}aria-current="page"{% endif %}>Ensayo</a>
+    <a href="{{ url_for('reconocimiento') }}" {% if request.endpoint == 'reconocimiento' %}aria-current="page"{% endif %}>Reconocimiento de rostro</a>
+    <a href="{{ url_for('algoritmos_busqueda') }}" {% if request.endpoint == 'algoritmos_busqueda' %}aria-current="page"{% endif %}>Algoritmos de búsqueda</a>
+</nav>

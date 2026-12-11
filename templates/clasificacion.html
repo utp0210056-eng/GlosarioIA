@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificación de IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h1>Clasificación de Inteligencia Artificial</h1>
+    <p>Tipos de IA según su nivel de capacidad</p>
+</header>
+{% include 'menu.html' %}
+<main>
+    <section class="introduccion">
+        <h2>Tipos de inteligencia artificial</h2>
+        <p>La inteligencia artificial puede clasificarse según el alcance de sus capacidades: inteligencia artificial débil, inteligencia artificial fuerte o general y súper inteligencia artificial. Las siguientes infografías ilustran cada categoría.</p>
+    </section>
+    <section class="clasificacion-grid" aria-label="Clasificaciones de IA">
+        {% for tipo, sigla, ejemplo, descripcion, archivo in [
+            ('IA débil', 'ANI', 'Spotify', 'Se especializa en tareas específicas. Spotify utiliza algoritmos para recomendar música según los hábitos de escucha.', 'spotify.png'),
+            ('IA fuerte o general', 'AGI', 'Figure 01', 'Busca alcanzar capacidades intelectuales generales comparables a las humanas. Figure 01 ilustra avances en robótica hacia esta meta, pero no constituye una AGI demostrada.', 'figure01.png'),
+            ('Súper inteligencia artificial', 'ASI', 'Ultron', 'Concepto hipotético de una inteligencia que supera las capacidades humanas en múltiples ámbitos. Ultron es un ejemplo ficticio del universo Marvel.', 'ultron.png')
+        ] %}
+        <article class="tarjeta clasificacion-tarjeta">
+            <span class="clasificacion-sigla">{{ sigla }}</span>
+            <h3>{{ tipo }}</h3>
+            <h4>Ejemplo: {{ ejemplo }}</h4>
+            <p>{{ descripcion }}</p>
+            <a class="clasificacion-imagen" href="{{ url_for('static', filename='img/clasificacion/' ~ archivo) }}" target="_blank" rel="noopener">
+                <img src="{{ url_for('static', filename='img/clasificacion/' ~ archivo) }}" alt="Infografía de {{ tipo }}: {{ ejemplo }}" loading="lazy">
+                <span>Ver infografía en tamaño completo ↗</span>
+            </a>
+        </article>
+        {% endfor %}
+    </section>
+</main>
+<footer><p>© 2026 Alexis Ian Neocelo Sanabria. Todos los derechos reservados.</p></footer>
+</body>
+</html>

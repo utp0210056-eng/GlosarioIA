@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Glosario de Inteligencia Artificial</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <header>
+        <h1>Glosario de Inteligencia Artificial</h1>
+        <p>Conceptos fundamentales de Inteligencia Artificial</p>
+    </header>
+
+    {% include 'menu.html' %}  
+
+
+   <main>
+
+    <section class="introduccion">
+
+        <h2>Explora el glosario</h2>
+
+        <p>
+            Consulta conceptos relacionados con la Inteligencia Artificial
+            y compara información obtenida del libro, IBM y Salesforce.
+        </p>
+
+    </section>
+
+
+    <section class="glosario">
+
+        <h2>Conceptos</h2>
+
+        <div class="buscador">
+        <input
+            type="text"
+            id="buscar"
+            placeholder="Buscar concepto..."
+        >
+        </div>
+
+        <div class="contenedor-conceptos">
+
+            {% for concepto in conceptos %}
+
+                <div class="tarjeta"
+                    data-nombre="{{ concepto.nombre }}"
+                    data-categoria="{{ concepto.categoria }}">
+
+                    <span class="categoria">
+                        {{ concepto.categoria }}
+                    </span>
+
+                    <h3>
+                        {{ concepto.nombre }}
+                    </h3>
+
+                    <button class="boton-definicion">
+                        Ver definición
+                    </button>
+
+                    <div class="definiciones">
+
+                    <div class="fuente">
+                        <h4>Libro</h4>
+                        <p>{{ concepto.libro }}</p>
+                    </div>
+
+                    <div class="fuente">
+                        <h4>IBM</h4>
+                        <p>{{ concepto.ibm }}</p>
+                    </div>
+
+                    <div class="fuente">
+                        <h4>Salesforce</h4>
+                        <p>{{ concepto.salesforce }}</p>
+                    </div>
+
+                </div>
+
+                </div>
+
+            {% endfor %}
+
+            <p id="sin-resultados">
+            No se encontraron conceptos.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <section class="fuentes-consultadas">
+
+        <h2>Fuentes consultadas</h2>
+
+        <p>
+            Las definiciones presentadas en este glosario fueron elaboradas
+            a partir de las siguientes fuentes de consulta:
+        </p>
+
+        <div class="lista-fuentes">
+
+            <div class="fuente-consulta">
+                <h3>Libro de Inteligencia Artificial</h3>
+                <p>
+                    Fuente académica utilizada para conceptos y fundamentos
+                    de Inteligencia Artificial.
+                </p>
+            </div>
+
+            <div class="fuente-consulta">
+                <h3>IBM</h3>
+                <p>
+                    Información sobre Inteligencia Artificial, aprendizaje
+                    automático y tecnologías relacionadas.
+                </p>
+
+                <a href="https://www.ibm.com/mx-es/think/topics/artificial-intelligence#7281535"
+                target="_blank">
+                    Consultar fuente
+                </a>
+            </div>
+
+            <div class="fuente-consulta">
+                <h3>Salesforce</h3>
+                <p>
+                    Información y conceptos relacionados con Inteligencia
+                    Artificial y sus aplicaciones.
+                </p>
+
+                <a href="https://www.salesforce.com/mx/artificial-intelligence/what-is-ai/"
+                target="_blank">
+                    Consultar fuente
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+    <footer>
+
+        <p>
+            © 2026 Alexis Ian Neocelo Sanabria.
+            Todos los derechos reservados.
+        </p>
+
+        <p>
+            Glosario de Inteligencia Artificial |
+            Fuentes: Libro, IBM y Salesforce
+        </p>
+
+    </footer>
+
+    <script>
+
+    const botones = document.querySelectorAll(".boton-definicion");
+
+    botones.forEach(function(boton) {
+
+        boton.addEventListener("click", function() {
+
+            const definiciones = boton.nextElementSibling;
+
+            if (definiciones.style.display === "block") {
+
+                definiciones.style.display = "none";
+                boton.textContent = "Ver definición";
+
+            } else {
+
+                definiciones.style.display = "block";
+                boton.textContent = "Ocultar definición";
+
+            }
+
+        });
+
+    });
+
+const buscador = document.getElementById("buscar");
+const tarjetas = document.querySelectorAll(".tarjeta");
+const sinResultados = document.getElementById("sin-resultados");
+
+
+buscador.addEventListener("input", function() {
+
+    const texto = buscador.value.toLowerCase();
+
+    let encontrados = 0;
+
+    tarjetas.forEach(function(tarjeta) {
+
+        const nombre = tarjeta.dataset.nombre.toLowerCase();
+        const categoria = tarjeta.dataset.categoria.toLowerCase();
+
+        if (nombre.includes(texto) || categoria.includes(texto)) {
+
+            tarjeta.style.display = "block";
+            encontrados++;
+
+        } else {
+
+            tarjeta.style.display = "none";
+
+        }
+
+    });
+
+
+    if (encontrados === 0) {
+
+        sinResultados.style.display = "block";
+
+    } else {
+
+        sinResultados.style.display = "none";
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>
